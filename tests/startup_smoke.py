@@ -20,13 +20,15 @@ try:
         launch={'headless':True}
         if engine=='chromium' and platform.system()=='Windows':launch['channel']='msedge'
         b=getattr(p,engine).launch(**launch)
-        for scenario in ('normal','slow','missing'):
+        for scenario in ('normal','slow','missing','older-safari'):
             context=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+            if scenario=='older-safari':
+                context.add_init_script("Object.fromEntries=undefined;Object.defineProperty(window,'localStorage',{get:function(){throw new Error('Storage disabled')}})")
             page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
             if scenario=='slow':
                 def slow(route):time.sleep(2);route.continue_()
-                page.route('**/social-ui.js*',slow)
-            elif scenario=='missing':page.route('**/social-ui.js*',lambda route:route.abort())
+                page.route('**/preview-client.js*',slow)
+            elif scenario=='missing':page.route('**/preview-client.js*',lambda route:route.abort())
             page.goto(url,wait_until='networkidle')
             if scenario=='missing':
                 expect(page.locator('.startup-recovery')).to_be_visible()

@@ -9,10 +9,13 @@ def test_pages_paths_and_isolation(tmp_path):
     html=(tmp_path/'index.html').read_text(encoding='utf-8')
     assert '/oskolki-app/static/' in html
     assert 'src="/static/' not in html and 'href="/static/' not in html
-    assert html.index('pages-preview.js')<html.index('src="/oskolki-app/static/app.js')
+    assert 'preview-client.js?v=' in html
+    assert 'src="/oskolki-app/static/app.js' not in html
     assert 'telegram.org/js' not in html
-    assert 'bootstrap.js?v=' in html and 'startup-guard.js?v=' in html
-    assert html.index('pilot.js?v=')<html.index('bootstrap.js?v=')
+    assert 'startup-guard.js?v=' in html
+    bundle=(tmp_path/'static/preview-client.js').read_text(encoding='utf-8')
+    assert bundle.index('const originalFetch') < bundle.index('function startApp') < bundle.index('bootOskolki();')
+    assert '?.' not in bundle and '??' not in bundle
     assert 'DOMContentLoaded' in (tmp_path/'static/bootstrap.js').read_text(encoding='utf-8')
     assert '(async()=>{try{cfg=' not in (tmp_path/'static/app.js').read_text(encoding='utf-8')
     for path in tmp_path.rglob('*'):

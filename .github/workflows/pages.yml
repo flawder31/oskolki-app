@@ -21,6 +21,8 @@ jobs:
           node-version: '22'
       - name: Install API test dependencies
         run: python -m pip install -r requirements.txt pytest httpx
+      - name: Install Safari-compatible browser builder
+        run: npm ci
       - name: Test API
         run: python -m pytest -q
       - name: Check JavaScript
@@ -31,6 +33,7 @@ jobs:
           node --check static/pages-preview.js
           node --check static/startup-guard.js
           node --check static/bootstrap.js
+          node --check static/theme.js
       - name: Build static preview
         run: python scripts/build_pages.py --base-path /oskolki-app/
       - name: Test Pages artifact

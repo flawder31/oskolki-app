@@ -29,10 +29,13 @@
 ## Локальная проверка Pages
 
 ```powershell
+npm.cmd ci
 .\.venv\Scripts\python.exe scripts/build_pages.py --base-path /oskolki-app/
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe tests/pages_smoke.py
 ```
+
+Pages собирает общий код интерфейса в один `preview-client.js` через закреплённый esbuild с целью Safari 12. Порядок зависимостей фиксирован внутри файла; современные конструкции JavaScript преобразуются при сборке. Формы не требуют `Object.fromEntries`, выбор темы работает и при запрете localStorage. Имя версии в URL скрипта меняется с содержимым сборки. Автотест запуска проверяет Chromium и WebKit, задержку/отказ загрузки и отсутствие старых API. Это проверка движка, а не физического iPhone.
 
 ## Следующий этап: полноценный сервис
 

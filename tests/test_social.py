@@ -102,7 +102,8 @@ def test_live_moderation_rate_limits_and_privacy():
 def test_post_reactions_are_idempotent():
     ha,a=user();hb,b=user()
     c.post('/api/posts',headers=ha,json={'kind':'friends','title':'Кто гулять?','body':'Собираемся вечером у парка','area':'Центр'})
-    post=c.get('/api/posts',headers=ha).json()[0];pid=post['id']
+    # Other tests may create posts within the same second. Select our own pending post.
+    post=next(p for p in c.get('/api/posts',headers=ha).json() if p['mine'] and p['title']=='Кто гулять?');pid=post['id']
     assert c.post(f'/api/posts/{pid}/vote',headers=hb,json={'liked':True}).status_code==404
     with db(True) as conn:conn.execute("UPDATE posts SET state='approved' WHERE id=?",(pid,))
     for _ in range(2):assert c.post(f'/api/posts/{pid}/vote',headers=hb,json={'liked':True}).json()['likes']==1
