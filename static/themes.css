@@ -76,3 +76,32 @@ html[data-theme] .pilot-history .stats-grid b{font-size:26px;font-weight:500}
 html[data-theme] .pilot-history .stats-grid small{font-size:12px}
 html[data-theme] .dating-person h2{font-size:28px;font-weight:600}
 html[data-theme] .dating-controls button span{font-size:13px}
+
+/* Brighter surfaces and clearer actions without changing the brand palette. */
+:root{--theme-surface:#191d20;--theme-raised:#252b30;--theme-text:#f8faf9;--theme-muted:#b6c0c5;--theme-border:#ffffff20;--theme-soft:#242c30;--theme-field:#13191c}
+html[data-theme] body{background:radial-gradient(ellipse 500px 500px at 0 0,#ff315916,transparent 70%),radial-gradient(ellipse 500px 500px at 100% 10%,#00dda016,transparent 70%),#0c1012}
+html[data-theme] .card,html[data-theme] .social-post,html[data-theme] .dating-card,html[data-theme] .list-card{background:linear-gradient(145deg,#ffffff06,transparent 65%),#191d20;border-color:#ffffff20;box-shadow:0 8px 24px #0002,inset 0 1px #ffffff08}
+html[data-theme] .social-post:after{display:none}
+html[data-theme] .social-post .post-category{margin-right:0}
+html[data-theme] .post-toolbar>button{background:transparent;border-color:transparent;border-radius:999px;padding:0 12px;color:#c4cdd1}
+html[data-theme] .post-toolbar .comment-open{background:#ffffff09;color:#eef3f1}
+html[data-theme] .post-toolbar .post-vote.is-liked{background:#ff31591c;color:#ff7392}
+html[data-theme] button.primary,html[data-theme] .dating-controls .dating-like{background:linear-gradient(135deg,#d92750,#ae1741);border:1px solid #ff7b9655;border-radius:15px;box-shadow:0 5px 16px #cf1d4430,inset 0 1px #ffffff22;color:#fff}
+html[data-theme] button.green{background:linear-gradient(135deg,#078665,#00664d);border-color:#52f0bc55;border-radius:15px}
+html[data-theme] .pilot-invite .primary{background:#f4faf7;color:#13271e;border:1px solid #fff9;border-radius:15px;box-shadow:0 6px 20px #0002}
+html[data-theme] .pilot-invite{background:radial-gradient(ellipse at 0 100%,#b51c4555,transparent 65%),radial-gradient(ellipse at 100% 100%,#00bd8855,transparent 65%),#151b1c;border-color:#ffffff26}
+html[data-theme] .feed-compose{background:#1b2225;border-color:#ffffff25;box-shadow:inset 0 1px #ffffff06;color:#d0d9dd}
+html[data-theme] .feed-compose>svg{background:#00dda01c;color:#55eac0;stroke:currentColor;border-radius:9px;padding:5px;width:32px;height:32px}
+html[data-theme] .compose-avatar,html[data-theme] .post-avatar,html[data-theme] .mini-avatar{background:linear-gradient(135deg,#762940,#253a37);color:#fff;border-color:#ffffff25}
+html[data-theme] .social-post:nth-child(even) .post-avatar{background:linear-gradient(135deg,#08765d,#263644)}
+html[data-theme] .tabs button{background:#192125;border-color:#ffffff12;color:#b9c5cb}
+html[data-theme] .tabs button.active{background:#ff31591c;border-color:#ff65816b;color:#ff9cb2;box-shadow:none}
+html[data-theme] .pilot-history{background:linear-gradient(120deg,#50233088,transparent 50%,#124c3b66),#191d20}
+html[data-theme] .live-pinned{background:linear-gradient(115deg,#49233188,transparent 50%,#12544288),#1a2022;border-color:#ffffff24}
+html[data-theme] .dating-photo{background:radial-gradient(ellipse at 0 0,#d9275040,transparent 65%),radial-gradient(ellipse at 100% 100%,#00dda040,transparent 65%),#20282c}
+html[data-theme] nav .pilot-nav{background:#192023f5;border-color:#ffffff25;box-shadow:0 -4px 24px #0003,inset 0 1px #ffffff08}
+html[data-theme] .pilot-nav .navitem.active{text-shadow:none;background:#ffffff09}
+html[data-theme] .pages-preview-label{max-width:524px;margin:0 auto;padding:10px 18px 0;background:transparent!important;border:0!important;border-radius:0;color:#9eabb2!important;font:12px/1.5 Golos,sans-serif}
+.pages-preview-label summary{cursor:pointer;min-height:28px;display:list-item;list-style-position:inside}
+.pages-preview-label p{padding:10px 0;max-width:48ch}
+@media(hover:hover){html[data-theme] button.primary:hover{filter:brightness(1.12)}html[data-theme] .post-toolbar>button:hover{background:#ffffff0c}}
