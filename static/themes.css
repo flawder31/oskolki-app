@@ -48,3 +48,31 @@ html[data-theme] .social-post .post-category{margin-right:12px}
 html[data-theme] .pilot-history:before{width:32px;height:32px;opacity:.45}
 html[data-theme] .pilot-history:after{width:40px;height:40px;opacity:.45}
 html[data-theme] .hero-facets{filter:drop-shadow(0 2px 6px #0008)}
+
+/* Typography and shape: one family, three purposeful corner sizes. */
+:root{--shape-panel:18px;--shape-control:12px;--shape-chip:999px}
+html[data-theme] body{font-family:Golos,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:400}
+html[data-theme] h1,html[data-theme] h2,html[data-theme] h3{letter-spacing:-.025em;font-weight:600}
+html[data-theme] .screen-title h1{font-size:28px;line-height:1.2}
+html[data-theme] .screen-subtitle{font-size:14px;line-height:1.5}
+html[data-theme] .pilot-invite h2{font-size:30px;line-height:1.12;font-weight:600;letter-spacing:-.035em}
+html[data-theme] .social-post h2{font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.018em}
+html[data-theme] .social-post .post-body{font-size:16px;line-height:1.6;font-weight:400}
+html[data-theme] .post-byline b{font-size:14px;font-weight:500;letter-spacing:0}
+html[data-theme] .post-byline small{font-size:12px;line-height:1.5}
+html[data-theme] .card,html[data-theme] .social-post,html[data-theme] .list-card,html[data-theme] .dating-card,html[data-theme] .live-pinned,html[data-theme] .empty{border-radius:var(--shape-panel)}
+html[data-theme] .pilot-invite{border-radius:22px}
+html[data-theme] button,html[data-theme] .header .iconbtn,html[data-theme] input,html[data-theme] select,html[data-theme] textarea{border-radius:var(--shape-control);font-family:inherit;font-weight:500;letter-spacing:0}
+html[data-theme] input,html[data-theme] textarea{font-weight:400;font-size:16px}
+html[data-theme] button.primary,html[data-theme] button.green{min-height:48px;font-size:14px}
+html[data-theme] .feed-compose{border-radius:var(--shape-control);font-size:15px;font-weight:400}
+html[data-theme] .tabs button{border-radius:var(--shape-chip);font-size:13px;font-weight:500}
+html[data-theme] .post-toolbar>button{border-radius:10px;font-size:13px;min-height:44px}
+html[data-theme] .pilot-nav .navitem{border-radius:12px}
+html[data-theme] nav .pilot-nav{border-radius:22px}
+html[data-theme] .pilot-profile h1{font-size:28px;font-weight:600}
+html[data-theme] .pilot-profile~.card h2{font-size:19px;line-height:1.35}
+html[data-theme] .pilot-history .stats-grid b{font-size:26px;font-weight:500}
+html[data-theme] .pilot-history .stats-grid small{font-size:12px}
+html[data-theme] .dating-person h2{font-size:28px;font-weight:600}
+html[data-theme] .dating-controls button span{font-size:13px}
