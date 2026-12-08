@@ -1,0 +1,72 @@
+[
+  {
+    "role": "text-primary",
+    "foreground": "#f5f6f5",
+    "background": "#101514",
+    "ratio": 17.01,
+    "aa": true
+  },
+  {
+    "role": "text-muted",
+    "foreground": "#a1aaa6",
+    "background": "#191e1d",
+    "ratio": 7.08,
+    "aa": true
+  },
+  {
+    "role": "post-body",
+    "foreground": "#c3ccc6",
+    "background": "#171b1a",
+    "ratio": 10.57,
+    "aa": true
+  },
+  {
+    "role": "action-primary",
+    "foreground": "#ffffff",
+    "background": "#b9163d",
+    "ratio": 6.47,
+    "aa": true
+  },
+  {
+    "role": "action-green",
+    "foreground": "#06241b",
+    "background": "#00d9a0",
+    "ratio": 8.96,
+    "aa": true
+  },
+  {
+    "role": "action-white",
+    "foreground": "#151817",
+    "background": "#f3f4f3",
+    "ratio": 16.21,
+    "aa": true
+  },
+  {
+    "role": "placeholder",
+    "foreground": "#929e97",
+    "background": "#0a100d",
+    "ratio": 6.92,
+    "aa": true
+  },
+  {
+    "role": "tab-selected",
+    "foreground": "#ff7f9f",
+    "background": "#21131a",
+    "ratio": 7.49,
+    "aa": true
+  },
+  {
+    "role": "topic-search",
+    "foreground": "#ff92ae",
+    "background": "#2b1d23",
+    "ratio": 7.66,
+    "aa": true
+  },
+  {
+    "role": "match-reasons",
+    "foreground": "#9ad5b9",
+    "background": "#101614",
+    "ratio": 10.98,
+    "aa": true
+  }
+]

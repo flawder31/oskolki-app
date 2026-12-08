@@ -1,0 +1,15 @@
+.env
+.git
+.venv
+__pycache__
+.pytest_cache
+data
+tests
+*.zip
+*.pdf
+*.md
+.agents
+.claude
+.taste-skill
+.impeccable
+node_modules

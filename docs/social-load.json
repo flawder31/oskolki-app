@@ -1,0 +1,77 @@
+{
+  "environment": "Local Windows, one Uvicorn worker, 101 synthetic users, 100 Live messages; not a VPS capacity guarantee",
+  "results": [
+    {
+      "clients": 10,
+      "path": "/api/live",
+      "requests": 30,
+      "p50_ms": 83.2,
+      "p95_ms": 115.8,
+      "errors": 0
+    },
+    {
+      "clients": 10,
+      "path": "/api/map",
+      "requests": 30,
+      "p50_ms": 72.1,
+      "p95_ms": 190.2,
+      "errors": 0
+    },
+    {
+      "clients": 10,
+      "path": "/api/dating",
+      "requests": 30,
+      "p50_ms": 95.5,
+      "p95_ms": 144.8,
+      "errors": 0
+    },
+    {
+      "clients": 30,
+      "path": "/api/live",
+      "requests": 90,
+      "p50_ms": 272.2,
+      "p95_ms": 626.7,
+      "errors": 0
+    },
+    {
+      "clients": 30,
+      "path": "/api/map",
+      "requests": 90,
+      "p50_ms": 228.3,
+      "p95_ms": 671.1,
+      "errors": 0
+    },
+    {
+      "clients": 30,
+      "path": "/api/dating",
+      "requests": 90,
+      "p50_ms": 436.1,
+      "p95_ms": 658.7,
+      "errors": 0
+    },
+    {
+      "clients": 50,
+      "path": "/api/live",
+      "requests": 150,
+      "p50_ms": 629.1,
+      "p95_ms": 1869.3,
+      "errors": 0
+    },
+    {
+      "clients": 50,
+      "path": "/api/map",
+      "requests": 150,
+      "p50_ms": 480.2,
+      "p95_ms": 1359.5,
+      "errors": 0
+    },
+    {
+      "clients": 50,
+      "path": "/api/dating",
+      "requests": 150,
+      "p50_ms": 935.5,
+      "p95_ms": 2137.3,
+      "errors": 0
+    }
+  ]
+}

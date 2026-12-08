@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+*.db*
+.agents/
+.claude/
+.impeccable/
+.taste-skill/
+node_modules/
+_site/
+*.log
+*.bak
+*.zip
+docs/screenshots/
