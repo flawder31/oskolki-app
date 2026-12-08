@@ -44,8 +44,8 @@ jobs:
           python -m playwright install --with-deps chromium webkit
       - name: Test startup in Chromium and WebKit
         run: python tests/startup_smoke.py
-      - name: Test three themes and saved preference
-        run: python tests/theme_smoke.py
+      - name: Test fixed crystal styling
+        run: python tests/pages_smoke.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

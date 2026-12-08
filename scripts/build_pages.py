@@ -10,7 +10,7 @@ import hashlib
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-FILES=['theme.js','themes.css','startup-guard.js','bootstrap.js','app.css','app.js','design.css','social.css','social-ui.js','pilot.css','pilot.js','redesign.css','pages-preview.js','design-variants.html','variants.css','variants.js','assets/brand-logo.webp','assets/facets.svg','assets/facets-crimson.svg','assets/shard.svg','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','vendor/leaflet/LICENSE','assets/fonts/OFL-Golos.txt',*(f'assets/fonts/golos-{w}.ttf' for w in (400,500,600,700,800))]
+FILES=['assets/crystal-ruby.svg','assets/crystal-emerald.svg','theme.js','themes.css','startup-guard.js','bootstrap.js','app.css','app.js','design.css','social.css','social-ui.js','pilot.css','pilot.js','redesign.css','pages-preview.js','design-variants.html','variants.css','variants.js','assets/brand-logo.webp','assets/facets.svg','assets/facets-crimson.svg','assets/shard.svg','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','vendor/leaflet/LICENSE','assets/fonts/OFL-Golos.txt',*(f'assets/fonts/golos-{w}.ttf' for w in (400,500,600,700,800))]
 
 def build(output,base):
     output=output.resolve()
