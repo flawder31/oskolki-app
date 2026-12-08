@@ -19,8 +19,8 @@ try:
     page.goto(url,wait_until='networkidle');page.evaluate('document.fonts.ready')
     assert page.locator('.phone').count()==3
     assert len(set(page.locator('.phone').evaluate_all('(ps)=>ps.map(p=>Array.from(p.querySelectorAll(".post h3")).map(x=>x.textContent).join("|"))')))==1
-    page.screenshot(path=str(out/'comparison.png'),full_page=True)
-    for variant in ('a','b','c'):
+    page.screenshot(path=str(out/'comparison-hybrid.png'),full_page=True)
+    for variant in ('a','b','c','d'):
         for width in (320,390,430):
             page.set_viewport_size({'width':width,'height':1000})
             page.goto(url+'?variant='+variant,wait_until='networkidle');page.evaluate('document.fonts.ready')
