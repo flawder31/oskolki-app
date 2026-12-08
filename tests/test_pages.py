@@ -11,6 +11,10 @@ def test_pages_paths_and_isolation(tmp_path):
     assert 'src="/static/' not in html and 'href="/static/' not in html
     assert html.index('pages-preview.js')<html.index('src="/oskolki-app/static/app.js')
     assert 'telegram.org/js' not in html
+    assert 'bootstrap.js?v=' in html and 'startup-guard.js?v=' in html
+    assert html.index('pilot.js?v=')<html.index('bootstrap.js?v=')
+    assert 'DOMContentLoaded' in (tmp_path/'static/bootstrap.js').read_text(encoding='utf-8')
+    assert '(async()=>{try{cfg=' not in (tmp_path/'static/app.js').read_text(encoding='utf-8')
     for path in tmp_path.rglob('*'):
         assert path.suffix not in ('.py','.db','.bak','.log')
         assert path.name!='.env'

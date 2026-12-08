@@ -6,9 +6,10 @@ import argparse
 import json
 from pathlib import Path
 import re
+import hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
-FILES=['app.css','app.js','design.css','social.css','social-ui.js','pilot.css','pilot.js','redesign.css','pages-preview.js','assets/brand-logo.webp','assets/facets.svg','assets/shard.svg','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','vendor/leaflet/LICENSE','assets/fonts/OFL-Golos.txt',*(f'assets/fonts/golos-{w}.ttf' for w in (400,500,600,700,800))]
+FILES=['startup-guard.js','bootstrap.js','app.css','app.js','design.css','social.css','social-ui.js','pilot.css','pilot.js','redesign.css','pages-preview.js','assets/brand-logo.webp','assets/facets.svg','assets/shard.svg','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','vendor/leaflet/LICENSE','assets/fonts/OFL-Golos.txt',*(f'assets/fonts/golos-{w}.ttf' for w in (400,500,600,700,800))]
 
 def build(output,base):
     output=output.resolve()
@@ -25,9 +26,11 @@ def build(output,base):
     html=html.replace('<script src="https://telegram.org/js/telegram-web-app.js"></script>','')
     html=html.replace('<script defer src="/static/app.js"></script>','<script defer src="/static/pages-preview.js"></script><script defer src="/static/app.js"></script>')
     html=html.replace('<title>OSKOLKI APP</title>','<title>Осколки — интерактивное превью MVP</title><meta name="description" content="Превью интерфейса Осколки: стена, знакомства, чаты и профиль. Все данные демонстрационные."><meta name="robots" content="noindex">')
+    version=hashlib.sha256(b''.join((ROOT/'static'/name).read_bytes() for name in FILES)).hexdigest()[:12]
+    html=re.sub(r'((?:src|href)="/static/[^"?]+\.(?:js|css))"',lambda m:m[1]+'?v='+version+'"',html)
     (output/'index.html').write_text(html.replace('/static/',base+'static/'),encoding='utf-8')
     (output/'.nojekyll').write_text('',encoding='utf-8')
-    (output/'preview-manifest.json').write_text(json.dumps({'mode':'preview','base':base,'files':FILES},indent=2),encoding='utf-8')
+    (output/'preview-manifest.json').write_text(json.dumps({'mode':'preview','base':base,'version':version,'files':FILES},indent=2),encoding='utf-8')
     print(f'Pages preview built: {len(FILES)} assets -> {output}')
 
 if __name__=='__main__':

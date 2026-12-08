@@ -29,10 +29,18 @@ jobs:
           node --check static/social-ui.js
           node --check static/pilot.js
           node --check static/pages-preview.js
+          node --check static/startup-guard.js
+          node --check static/bootstrap.js
       - name: Build static preview
         run: python scripts/build_pages.py --base-path /oskolki-app/
       - name: Test Pages artifact
         run: python -m pytest -q tests/test_pages.py
+      - name: Install browser test engines
+        run: |
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium webkit
+      - name: Test startup in Chromium and WebKit
+        run: python tests/startup_smoke.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
